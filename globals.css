@@ -1,0 +1,133 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ---- APP BACKGROUND ---- */
+
+body {
+  background: radial-gradient(1200px at 10% 10%, #1e293b 0%, transparent 60%),
+              radial-gradient(1000px at 90% 30%, #312e81 0%, transparent 55%),
+              radial-gradient(900px at 40% 90%, #065f46 0%, transparent 55%),
+              #020617;
+  color: #e5e7eb;
+}
+
+/* subtle grid overlay */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(255,255,255,0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.04) 1px, transparent 1px);
+  background-size: 40px 40px;
+  pointer-events: none;
+}
+
+/* glowing gradient heading */
+.gradient-text {
+  background: linear-gradient(90deg,#60a5fa,#a78bfa,#34d399);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* glass panel */
+.glass {
+  background: rgba(255,255,255,0.06);
+  backdrop-filter: blur(18px);
+  border: 1px solid rgba(255,255,255,0.08);
+  box-shadow:
+    0 10px 40px rgba(0,0,0,0.6),
+    inset 0 0 0 1px rgba(255,255,255,0.03);
+}
+
+/* hover glow */
+.glow:hover {
+  box-shadow:
+    0 0 0 1px rgba(99,102,241,0.4),
+    0 15px 50px rgba(99,102,241,0.25);
+  transform: translateY(-3px);
+  transition: all .25s ease;
+}
+
+/* moving ambient light */
+body::after {
+  content: "";
+  position: fixed;
+  inset: -20%;
+  background:
+    radial-gradient(circle at 20% 30%, rgba(99,102,241,.20), transparent 35%),
+    radial-gradient(circle at 80% 60%, rgba(16,185,129,.18), transparent 40%),
+    radial-gradient(circle at 60% 10%, rgba(59,130,246,.18), transparent 35%);
+  filter: blur(90px);
+  animation: ambientMove 18s ease-in-out infinite alternate;
+  z-index: -1;
+}
+
+@keyframes ambientMove {
+  0% { transform: translateY(-60px) scale(1); }
+  100% { transform: translateY(60px) scale(1.15); }
+}
+
+
+/* employee panel slide animation */
+@keyframes panelSlide {
+  from { transform: translateX(100%); opacity: 0.5; }
+  to { transform: translateX(0); opacity: 1; }
+}
+
+.panel-slide {
+  animation: panelSlide .25s ease;
+}
+
+
+body {
+  background: radial-gradient(circle at 25% 25%, #0f172a, #020617 70%);
+}
+
+
+
+.spotlight::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background: radial-gradient(
+    700px circle at var(--x, 50%) var(--y, 50%),
+    rgba(99,102,241,0.18),
+    transparent 40%
+  
+  );
+}
+
+
+
+
+.dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #a78bfa;
+  opacity: 0.3;
+  animation: typing 1.4s infinite;
+}
+
+.dot:nth-child(2) { animation-delay: 0.2s; }
+.dot:nth-child(3) { animation-delay: 0.4s; }
+
+@keyframes typing {
+  0%   { opacity: .2; transform: translateY(0px); }
+  50%  { opacity: 1;  transform: translateY(-3px); }
+  100% { opacity: .2; transform: translateY(0px); }
+}
+.animate-gradient {
+  background-size: 400% 400%;
+  animation: gradientMove 20s ease infinite;
+}
+
+@keyframes gradientMove {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
